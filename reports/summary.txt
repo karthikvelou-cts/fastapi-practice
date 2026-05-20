@@ -1,0 +1,25 @@
+Test Summary
+============================================================
+Total: 21  Passed: 21  Failed: 0  Errors: 0  Skipped: 0
+------------------------------------------------------------
+PASS   0.0034s  test_scenario_1_sso.TestSSOLoginFlow.test_1_1_sso_login_issues_valid_jwt
+PASS   0.0026s  test_scenario_1_sso.TestSSOLoginFlow.test_1_2_sso_rejects_invalid_idp_token
+PASS   0.0018s  test_scenario_1_sso.TestSSOLoginFlow.test_1_3_protected_endpoint_requires_token
+PASS   0.0019s  test_scenario_1_sso.TestSSOLoginFlow.test_1_4_protected_endpoint_accepts_valid_token
+PASS   0.0032s  test_scenario_1_sso.TestSSOLoginFlow.test_1_5_expired_token_is_rejected
+PASS   0.0288s  test_scenario_1_sso.TestSSOLoginFlow.test_1_6_tampered_token_is_rejected
+PASS   0.0057s  test_scenario_1_sso.TestSSOLoginFlow.test_1_7_frontend_storage_contract
+PASS   0.0031s  test_scenario_2_bedrock.TestBedrockIntegration.test_2_1_inference_happy_path
+PASS   0.0023s  test_scenario_2_bedrock.TestBedrockIntegration.test_2_2_inference_requires_auth
+PASS   0.0041s  test_scenario_2_bedrock.TestBedrockIntegration.test_2_3_custom_model_id_is_forwarded
+PASS   0.0054s  test_scenario_2_bedrock.TestBedrockIntegration.test_2_4_bedrock_timeout_returns_504
+PASS   0.0030s  test_scenario_2_bedrock.TestBedrockIntegration.test_2_5_bedrock_exception_returns_502
+PASS   0.1046s  test_scenario_2_bedrock.TestBedrockIntegration.test_2_6_slow_bedrock_still_succeeds
+PASS   0.0032s  test_scenario_3_jira.TestJiraAutomation.test_3_1_ticket_created_when_issue_detected
+PASS   0.0023s  test_scenario_3_jira.TestJiraAutomation.test_3_2_no_ticket_when_no_issue
+PASS   0.0122s  test_scenario_3_jira.TestJiraAutomation.test_3_3_ticket_update_syncs_metadata
+PASS   0.0067s  test_scenario_3_jira.TestJiraAutomation.test_3_4_ticket_close_transitions_status
+PASS   0.0102s  test_scenario_3_jira.TestJiraAutomation.test_3_5_jira_call_log_records_actor
+PASS   0.0097s  test_scenario_4_e2e.TestEndToEndWorkflow.test_4_1_full_happy_path
+PASS   0.0049s  test_scenario_4_e2e.TestEndToEndWorkflow.test_4_2_e2e_no_issue_no_ticket
+PASS   0.0193s  test_scenario_4_e2e.TestEndToEndWorkflow.test_4_3_e2e_bedrock_failure_isolates_jira

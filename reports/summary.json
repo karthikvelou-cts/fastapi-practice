@@ -1,0 +1,135 @@
+{
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_1_sso_login_issues_valid_jwt",
+      "outcome": "passed",
+      "duration_s": 0.0034,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_2_sso_rejects_invalid_idp_token",
+      "outcome": "passed",
+      "duration_s": 0.0026,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_3_protected_endpoint_requires_token",
+      "outcome": "passed",
+      "duration_s": 0.0018,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_4_protected_endpoint_accepts_valid_token",
+      "outcome": "passed",
+      "duration_s": 0.0019,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_5_expired_token_is_rejected",
+      "outcome": "passed",
+      "duration_s": 0.0032,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_6_tampered_token_is_rejected",
+      "outcome": "passed",
+      "duration_s": 0.0288,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_1_sso.TestSSOLoginFlow.test_1_7_frontend_storage_contract",
+      "outcome": "passed",
+      "duration_s": 0.0057,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_2_bedrock.TestBedrockIntegration.test_2_1_inference_happy_path",
+      "outcome": "passed",
+      "duration_s": 0.0031,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_2_bedrock.TestBedrockIntegration.test_2_2_inference_requires_auth",
+      "outcome": "passed",
+      "duration_s": 0.0023,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_2_bedrock.TestBedrockIntegration.test_2_3_custom_model_id_is_forwarded",
+      "outcome": "passed",
+      "duration_s": 0.0041,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_2_bedrock.TestBedrockIntegration.test_2_4_bedrock_timeout_returns_504",
+      "outcome": "passed",
+      "duration_s": 0.0054,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_2_bedrock.TestBedrockIntegration.test_2_5_bedrock_exception_returns_502",
+      "outcome": "passed",
+      "duration_s": 0.003,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_2_bedrock.TestBedrockIntegration.test_2_6_slow_bedrock_still_succeeds",
+      "outcome": "passed",
+      "duration_s": 0.1046,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_3_jira.TestJiraAutomation.test_3_1_ticket_created_when_issue_detected",
+      "outcome": "passed",
+      "duration_s": 0.0032,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_3_jira.TestJiraAutomation.test_3_2_no_ticket_when_no_issue",
+      "outcome": "passed",
+      "duration_s": 0.0023,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_3_jira.TestJiraAutomation.test_3_3_ticket_update_syncs_metadata",
+      "outcome": "passed",
+      "duration_s": 0.0122,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_3_jira.TestJiraAutomation.test_3_4_ticket_close_transitions_status",
+      "outcome": "passed",
+      "duration_s": 0.0067,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_3_jira.TestJiraAutomation.test_3_5_jira_call_log_records_actor",
+      "outcome": "passed",
+      "duration_s": 0.0102,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_4_e2e.TestEndToEndWorkflow.test_4_1_full_happy_path",
+      "outcome": "passed",
+      "duration_s": 0.0097,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_4_e2e.TestEndToEndWorkflow.test_4_2_e2e_no_issue_no_ticket",
+      "outcome": "passed",
+      "duration_s": 0.0049,
+      "detail": ""
+    },
+    {
+      "test": "test_scenario_4_e2e.TestEndToEndWorkflow.test_4_3_e2e_bedrock_failure_isolates_jira",
+      "outcome": "passed",
+      "duration_s": 0.0193,
+      "detail": ""
+    }
+  ]
+}

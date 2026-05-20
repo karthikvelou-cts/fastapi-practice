@@ -1,0 +1,53 @@
+2026-05-20 14:45:07,063 | INFO    | ========================================================================
+2026-05-20 14:45:07,064 | INFO    | Starting test run: Bedrock x Jira x FastAPI x Vue 3
+2026-05-20 14:45:07,065 | INFO    | ========================================================================
+2026-05-20 14:45:07,066 | INFO    | [S1.1] SSO -> JWT exchange happy path
+2026-05-20 14:45:07,068 | INFO    | [S1.1] PASS: JWT issued for alice@example.com
+2026-05-20 14:45:07,069 | INFO    | [S1.2] Invalid SSO token must be rejected
+2026-05-20 14:45:07,070 | INFO    | [S1.2] PASS
+2026-05-20 14:45:07,072 | INFO    | [S1.3] /auth/me without bearer header must 401
+2026-05-20 14:45:07,072 | INFO    | [S1.3] PASS
+2026-05-20 14:45:07,074 | INFO    | [S1.4] /auth/me with valid bearer returns user
+2026-05-20 14:45:07,074 | INFO    | [S1.4] PASS
+2026-05-20 14:45:07,075 | INFO    | [S1.5] Expired JWT must be rejected
+2026-05-20 14:45:07,076 | INFO    | [S1.5] PASS
+2026-05-20 14:45:07,079 | INFO    | [S1.6] Token signed with wrong secret must be rejected
+2026-05-20 14:45:07,103 | INFO    | [S1.6] PASS
+2026-05-20 14:45:07,108 | INFO    | [S1.7] Vue 3 storage contract simulation (reuse token across calls)
+2026-05-20 14:45:07,111 | INFO    | [S1.7] PASS: token reused across 3 calls
+2026-05-20 14:45:07,114 | INFO    | [S2.1] Bedrock returns parsed output to Vue 3
+2026-05-20 14:45:07,115 | INFO    | [S2.1] PASS: Bedrock called once, response shape valid
+2026-05-20 14:45:07,117 | INFO    | [S2.2] /ai/infer without auth must 401
+2026-05-20 14:45:07,118 | INFO    | [S2.2] PASS
+2026-05-20 14:45:07,120 | INFO    | [S2.3] Caller-supplied modelId is forwarded to Bedrock
+2026-05-20 14:45:07,122 | INFO    | [S2.3] PASS
+2026-05-20 14:45:07,126 | INFO    | [S2.4] Bedrock timeout surfaces as 504 Gateway Timeout
+2026-05-20 14:45:07,127 | INFO    | [S2.4] PASS: Bedrock timeout: Bedrock invocation timed out after 30s
+2026-05-20 14:45:07,130 | INFO    | [S2.5] Generic Bedrock exception surfaces as 502
+2026-05-20 14:45:07,131 | INFO    | [S2.5] PASS
+2026-05-20 14:45:07,133 | INFO    | [S2.6] Latency under threshold still returns 200
+2026-05-20 14:45:07,235 | INFO    | [S2.6] PASS: 200 after 0.10s latency
+2026-05-20 14:45:07,239 | INFO    | [S3.1] Issue-detecting Bedrock response triggers Jira create
+2026-05-20 14:45:07,241 | INFO    | [S3.1] PASS: created OPS-1001
+2026-05-20 14:45:07,242 | INFO    | [S3.2] Benign Bedrock output must NOT create a ticket
+2026-05-20 14:45:07,243 | INFO    | [S3.2] PASS
+2026-05-20 14:45:07,245 | INFO    | [S3.3] PATCH /jira/{key} updates fields & timestamps
+2026-05-20 14:45:07,249 | INFO    | [S3.3] PASS: fields synced, updated_at advanced
+2026-05-20 14:45:07,258 | INFO    | [S3.4] POST /jira/{key}/close transitions to Done
+2026-05-20 14:45:07,260 | INFO    | [S3.4] PASS: OPS-1001 -> Done
+2026-05-20 14:45:07,265 | INFO    | [S3.5] Jira interaction log captures actor for audit
+2026-05-20 14:45:07,267 | INFO    | [S3.5] PASS: full audit trail captured
+2026-05-20 14:45:07,274 | INFO    | [S4.1] Full E2E happy path
+2026-05-20 14:45:07,276 | INFO    |   step 1: SSO login OK, JWT acquired
+2026-05-20 14:45:07,281 | INFO    |   step 2-3: Bedrock invoked, parsed response received
+2026-05-20 14:45:07,281 | INFO    |   step 4: Jira ticket OPS-1001 created
+2026-05-20 14:45:07,282 | INFO    |   step 5: data consistent across FastAPI / Bedrock / Jira
+2026-05-20 14:45:07,283 | INFO    | [S4.1] PASS
+2026-05-20 14:45:07,284 | INFO    | [S4.2] E2E benign request creates no ticket
+2026-05-20 14:45:07,285 | INFO    | [S4.2] PASS
+2026-05-20 14:45:07,292 | INFO    | [S4.3] E2E with Bedrock outage: no ticket created
+2026-05-20 14:45:07,303 | INFO    | [S4.3] PASS: 504 returned, Jira untouched
+2026-05-20 14:45:07,400 | INFO    | ========================================================================
+2026-05-20 14:45:07,401 | INFO    | Run finished: 21/21 passed (failed=0, errors=0, skipped=0)
+2026-05-20 14:45:07,402 | INFO    | Wrote reports/summary.json and reports/summary.txt
+2026-05-20 14:45:07,407 | INFO    | ========================================================================
